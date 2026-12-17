@@ -1,0 +1,167 @@
+{
+  "name": "custom-openai-provider",
+  "displayName": "Custom OpenAI-Compatible Provider for Copilot",
+  "description": "Use your own OpenAI-compatible endpoint (custom baseUrl + apiKey) in GitHub Copilot Chat, with auto-discovered model list.",
+  "version": "0.3.2",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-name/custom-openai-provider.git"
+  },
+  "keywords": [
+    "copilot",
+    "openai",
+    "chat",
+    "language model",
+    "provider",
+    "ollama",
+    "byok"
+  ],
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.116.0"
+  },
+  "categories": [
+    "AI",
+    "Chat"
+  ],
+  "activationEvents": [
+    "onLanguageModelChatProvider:customopenai"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "languageModelChatProviders": [
+      {
+        "vendor": "customopenai",
+        "displayName": "Custom OpenAI Compatible",
+        "managementCommand": "customOpenAi.manage"
+      }
+    ],
+    "commands": [
+      {
+        "command": "customOpenAi.manage",
+        "title": "Configure Base URL & API Key",
+        "category": "Custom OpenAI"
+      },
+      {
+        "command": "customOpenAi.refreshModels",
+        "title": "Custom OpenAI: Refresh Model List",
+        "category": "Custom OpenAI"
+      }
+    ],
+    "configuration": {
+      "title": "Custom OpenAI Provider",
+      "properties": {
+        "customOpenAi.baseUrl": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Base URL of an OpenAI-compatible API, e.g. `https://api.openai.com/v1`. The model list is fetched from `{baseUrl}/models`. Set it with the **Custom OpenAI: Configure Base URL & API Key** command."
+        },
+        "customOpenAi.apiKey": {
+          "type": "string",
+          "secret": true,
+          "default": "",
+          "markdownDescription": "API key sent as `Authorization: Bearer <key>`. Prefer the **Custom OpenAI: Set API Key** command (stored in VS Code SecretStorage)."
+        },
+        "customOpenAi.extraModelIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "markdownDescription": "Extra model IDs to include even if `{baseUrl}/models` does not return them (or the request fails)."
+        },
+        "customOpenAi.refreshIntervalMinutes": {
+          "type": "number",
+          "default": 10,
+          "minimum": 0,
+          "markdownDescription": "How often to re-fetch the model list in the background (0 disables periodic refresh)."
+        },
+        "customOpenAi.visionModelIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "markdownDescription": "Model IDs (exact match) that should be treated as vision-capable even when auto-detection fails. Use `customOpenAi.nonVisionModelIds` to force-disable."
+        },
+        "customOpenAi.nonVisionModelIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "markdownDescription": "Model IDs (exact match) that should NOT be treated as vision-capable, overriding auto-detection."
+        },
+        "customOpenAi.imageDetail": {
+          "type": "string",
+          "enum": ["auto", "low", "high"],
+          "default": "auto",
+          "description": "Value of the OpenAI `detail` field sent with images."
+        },
+        "customOpenAi.defaultMaxInputTokens": {
+          "type": "number",
+          "default": 128000,
+          "markdownDescription": "Assumed max **input** tokens for models whose total context window is unknown (no per-model `contextLengths` entry, no Ollama probe hit, no server metadata). Reported verbatim; VS Code displays input + output as the total context."
+        },
+        "customOpenAi.defaultMaxOutputTokens": {
+          "type": "number",
+          "default": 8192,
+          "markdownDescription": "Assumed max **output** tokens for models whose total context window is unknown. Reported verbatim; VS Code displays input + output as the total context."
+        },
+        "customOpenAi.contextLengths": {
+          "type": "object",
+          "default": {},
+          "additionalProperties": { "type": "number" },
+          "markdownDescription": "Exact context window per model ID, e.g. `{ \"deepseek-chat\": 128000, \"qwen3-32b\": 40960 }`. Takes precedence over server metadata and the Ollama probe; input + output reported to VS Code always add up to this value."
+        },
+        "customOpenAi.ollamaContextDetection": {
+          "type": "boolean",
+          "default": true,
+          "description": "When the Base URL points at an Ollama server (`â€?v1`), query its native `/api/tags` to read the real context length of each model."
+        },
+        "customOpenAi.reasoningModelIds": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": [],
+          "description": "Exact model IDs to force-treat as reasoning/thinking models when auto-detection misses them."
+        },
+        "customOpenAi.nonReasoningModelIds": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": [],
+          "description": "Exact model IDs to force-treat as non-reasoning models (overrides auto-detection)."
+        },
+        "customOpenAi.showReasoning": {
+          "type": "string",
+          "enum": ["always", "never"],
+          "default": "always",
+          "description": "Show the model's thinking process (reasoning_content) as a collapsible block before the answer, or hide it."
+        },
+        "customOpenAi.reasoningEffort": {
+          "type": "string",
+          "enum": ["none", "minimal", "low", "medium", "high", "xhigh"],
+          "default": "none",
+          "description": "`reasoning_effort` sent for reasoning models. `none` omits the field so the server uses the model default."
+        },
+        "customOpenAi.reasoningEfforts": {
+          "type": "object",
+          "default": {},
+          "additionalProperties": { "type": "string", "enum": ["none", "minimal", "low", "medium", "high", "xhigh"] },
+          "markdownDescription": "Per-model override of `reasoning_effort`, e.g. `{ \"o3\": \"medium\", \"gpt-5\": \"high\" }`."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "vscode:prepublish": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.116.0",
+    "@vscode/vsce": "^4.1.1",
+    "typescript": "^5.6.0"
+  }
+}
