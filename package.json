@@ -6,8 +6,12 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/your-name/custom-openai-provider.git"
+    "url": "https://github.com/TSAG1/custom-openai-provider.git"
   },
+  "bugs": {
+    "url": "https://github.com/TSAG1/custom-openai-provider/issues"
+  },
+  "homepage": "https://github.com/TSAG1/custom-openai-provider#readme",
   "keywords": [
     "copilot",
     "openai",

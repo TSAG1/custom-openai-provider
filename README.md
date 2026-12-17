@@ -4,6 +4,10 @@ Use **your own OpenAI-compatible endpoint** (custom `Base URL` + `API Key`) dire
 
 [中文说明](README.zh-CN.md)
 
+> **Source repository**: <https://github.com/TSAG1/custom-openai-provider> · **Issues**: <https://github.com/TSAG1/custom-openai-provider/issues>
+>
+> All logic lives in a single file, [`src/extension.ts`](src/extension.ts), with zero runtime dependencies — read it line by line before installing.
+
 ## ✨ Features
 
 - Registers a VS Code **Language Model Chat Provider** (vendor `customopenai`) — your models show up in the Copilot Chat model picker

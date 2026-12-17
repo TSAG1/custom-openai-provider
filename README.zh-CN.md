@@ -4,6 +4,10 @@
 
 [English](README.md)
 
+> **源码仓库**：<https://github.com/TSAG1/custom-openai-provider> · **问题反馈**：<https://github.com/TSAG1/custom-openai-provider/issues>
+>
+> 全部逻辑都在单个文件 [`src/extension.ts`](src/extension.ts) 中，零运行时依赖，你可以逐行审阅后再安装。
+
 ## ✨ 功能
 
 - 注册为 VS Code **Language Model Chat Provider**（vendor `customopenai`），你的模型会出现在 Copilot Chat 的模型选择器中
