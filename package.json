@@ -2,7 +2,7 @@
   "name": "custom-openai-provider",
   "displayName": "Custom OpenAI-Compatible Provider for Copilot",
   "description": "Use your own OpenAI-compatible endpoint (custom baseUrl + apiKey) in GitHub Copilot Chat, with auto-discovered model list.",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "license": "MIT",
   "repository": {
     "type": "git",
