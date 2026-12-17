@@ -18,6 +18,7 @@
     "byok"
   ],
   "publisher": "local",
+  "icon": "icon.png",
   "engines": {
     "vscode": "^1.116.0"
   },
